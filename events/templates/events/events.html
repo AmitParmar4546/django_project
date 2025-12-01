@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto">
+    <h1 class="text-4xl font-bold mb-8">Upcoming Events</h1>
+
+    <div class="grid gap-6">
+        {% for event in events %}
+        <div class="bg-white p-6 rounded shadow hover:shadow-lg transition">
+            <div class="flex items-start justify-between">
+                <div>
+                    <h2 class="text-2xl font-bold mb-2">{{ event.title }}</h2>
+                    <p class="text-gray-600 mb-4">{{ event.description }}</p>
+                    <div class="flex gap-6 text-gray-600">
+                        <span><i class="fas fa-calendar"></i> {{ event.date|date:"Y-m-d H:i" }}</span>
+                        <span><i class="fas fa-map-marker-alt"></i> {{ event.location }}</span>
+                    </div>
+                </div>
+                <button class="bg-blue-500 text-white px-6 py-2 rounded hover:bg-blue-600">Register</button>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-gray-500 text-center py-8">No events available.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="text-center py-12">
+    <h1 class="text-5xl font-bold mb-4">Welcome to QuizEvents</h1>
+    <p class="text-xl text-gray-600 mb-8">Test your knowledge with our interactive quizzes</p>
+    
+    <div class="grid grid-cols-4 gap-4 mb-12">
+        <div class="bg-white p-6 rounded shadow">
+            <h3 class="text-3xl font-bold text-indigo-600">{{ total_quizzes }}</h3>
+            <p class="text-gray-600">Total Quizzes</p>
+        </div>
+        <div class="bg-white p-6 rounded shadow">
+            <h3 class="text-3xl font-bold text-green-600">{{ total_submissions }}</h3>
+            <p class="text-gray-600">Quiz Attempts</p>
+        </div>
+        <div class="bg-white p-6 rounded shadow">
+            <h3 class="text-3xl font-bold text-purple-600">5+</h3>
+            <p class="text-gray-600">Events</p>
+        </div>
+        <div class="bg-white p-6 rounded shadow">
+            <h3 class="text-3xl font-bold text-blue-600">1000+</h3>
+            <p class="text-gray-600">Users</p>
+        </div>
+    </div>
+
+    <a href="{% url 'quiz:quiz_list' %}" class="bg-indigo-600 text-white px-8 py-3 rounded-lg text-lg hover:bg-indigo-700">
+        Start a Quiz
+    </a>
+</div>
+{% endblock %}

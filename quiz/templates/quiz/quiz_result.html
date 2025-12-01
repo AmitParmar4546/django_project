@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="text-center mb-8">
+        {% if passed %}
+            <div class="text-6xl text-green-500 mb-4">✓</div>
+            <h1 class="text-4xl font-bold text-green-600 mb-2">Congratulations!</h1>
+            <p class="text-xl text-gray-600">You passed the quiz!</p>
+        {% else %}
+            <div class="text-6xl text-red-500 mb-4">✕</div>
+            <h1 class="text-4xl font-bold text-red-600 mb-2">Quiz Complete</h1>
+            <p class="text-xl text-gray-600">Keep practicing to improve your score!</p>
+        {% endif %}
+    </div>
+
+    <div class="bg-white p-8 rounded shadow mb-8">
+        <div class="grid grid-cols-4 gap-4 text-center">
+            <div>
+                <p class="text-gray-600 font-medium">Score</p>
+                <p class="text-3xl font-bold text-indigo-600">{{ submission.score_percentage|floatformat:0 }}%</p>
+            </div>
+            <div>
+                <p class="text-gray-600 font-medium">Correct</p>
+                <p class="text-3xl font-bold text-green-600">{{ submission.correct_answers }}</p>
+            </div>
+            <div>
+                <p class="text-gray-600 font-medium">Total</p>
+                <p class="text-3xl font-bold text-blue-600">{{ submission.total_questions }}</p>
+            </div>
+            <div>
+                <p class="text-gray-600 font-medium">Passing Score</p>
+                <p class="text-3xl font-bold text-purple-600">{{ submission.quiz.passing_score }}%</p>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="text-2xl font-bold mb-6">Answer Review</h2>
+    <div class="space-y-6">
+        {% for answer in answers %}
+        <div class="bg-white p-6 rounded shadow border-l-4 {% if answer.is_correct %}border-green-500{% else %}border-red-500{% endif %}">
+            <h3 class="text-lg font-bold mb-2">{{ answer.question.text }}</h3>
+            <p class="mb-2">
+                <span class="font-medium">Your answer:</span> 
+                <span class="{% if answer.is_correct %}text-green-600{% else %}text-red-600{% endif %}">
+                    {{ answer.answer.text }} 
+                    {% if answer.is_correct %}<span class="text-green-600">✓</span>{% else %}<span class="text-red-600">✕</span>{% endif %}
+                </span>
+            </p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="mt-8 flex gap-4">
+        <a href="{% url 'quiz:quiz_list' %}" class="bg-indigo-600 text-white px-8 py-3 rounded-lg hover:bg-indigo-700">
+            Try Another Quiz
+        </a>
+        <a href="{% url 'quiz:home' %}" class="bg-gray-500 text-white px-8 py-3 rounded-lg hover:bg-gray-600">
+            Go Home
+        </a>
+    </div>
+</div>
+{% endblock %}
